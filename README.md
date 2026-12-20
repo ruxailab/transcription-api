@@ -18,7 +18,7 @@ pyenv local 3.12.3  # ensures 3.12.x is used in this directory
 ### 2. Create & Activate Virtual Environment
 
 ```bash
-python3.12 -m venv env
+python3.12 -m venv venv
 source env/bin/activate
 ```
 
