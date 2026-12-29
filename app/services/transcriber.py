@@ -8,12 +8,20 @@ from app.services.providers.whisper_local import WhisperLocalProvider
 from app.services.providers.open_ai import OpenAIProvider
 
 
+DEFAULT_MODELS = {
+    "whisper": "medium",
+    "openai": "whisper-1",
+}
+
+
 class TranscriptionManager:
     @staticmethod
     def transcribe(request: TranscribeRequest):
         audio_url = request.audio_url
         provider_name = request.provider.value
-        model_name = request.model.value if request.model else "medium"
+        model_name = (
+            request.model.value if request.model else DEFAULT_MODELS[provider_name]
+        )
 
         if provider_name == "whisper":
             provider = WhisperLocalProvider(model_size=model_name)
